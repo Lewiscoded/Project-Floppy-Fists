@@ -1,0 +1,135 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<!-- Open in a browser at 1920x1080 and screenshot. Swap bg.png for any gameplay shot; edit the text below. -->
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1a1410;
+    --paper: #fff9ea;
+    --red: #e8402f;
+    --red-dark: #a92a1e;
+    --yellow: #ffd93d;
+    --blue: #3b8fe8;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ink); }
+  .frame {
+    position: absolute; inset: 0;
+    border: 18px solid var(--ink);
+    overflow: hidden;
+  }
+  /* the gameplay shot, nudged right so the brawl sits on the right half */
+  .shot {
+    position: absolute; inset: -40px;
+    background: url(bg.png) center / cover;
+    transform: translateX(260px) scale(1.12);
+    filter: saturate(1.15) contrast(1.05);
+  }
+  /* left side: a yellow comic burst behind the title, fading into the scene */
+  .wash {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle, rgba(26, 20, 16, 0.22) 2px, transparent 2.6px) 0 0 / 14px 14px,
+      linear-gradient(100deg, rgba(255, 217, 61, 0.97) 0%, rgba(255, 217, 61, 0.93) 36%, rgba(255, 217, 61, 0) 58%);
+    -webkit-mask: linear-gradient(100deg, #000 40%, transparent 60%);
+            mask: linear-gradient(100deg, #000 40%, transparent 60%);
+  }
+  .rays {
+    position: absolute; left: -380px; top: -300px; width: 1700px; height: 1700px;
+    background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, 0.35) 0deg 7deg, transparent 7deg 18deg);
+    -webkit-mask: radial-gradient(circle at 50% 50%, #000 15%, transparent 45%);
+            mask: radial-gradient(circle at 50% 50%, #000 15%, transparent 45%);
+  }
+  .edge {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 1100px;
+    background: linear-gradient(100deg, transparent 84%, var(--ink) 84%, var(--ink) 85.3%, transparent 85.3%);
+  }
+  .title {
+    position: absolute; left: 92px; top: 190px;
+    transform: rotate(-4deg);
+    font-family: 'Bangers', Impact, sans-serif;
+  }
+  .kicker {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: 64px;
+    letter-spacing: 6px;
+    padding: 6px 26px 0;
+    border: 6px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--ink);
+    transform: rotate(-3deg);
+    margin-left: 12px;
+  }
+  .word {
+    display: block;
+    font-size: 300px;
+    line-height: 0.86;
+    letter-spacing: 6px;
+    color: #fff;
+    -webkit-text-stroke: 16px var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 14px 14px 0 var(--red), 20px 20px 0 var(--ink);
+  }
+  .word.two { margin-left: 70px; color: var(--yellow); text-shadow: 14px 14px 0 var(--blue), 20px 20px 0 var(--ink); }
+  .bubble {
+    position: absolute; left: 110px; bottom: 120px;
+    background: var(--paper);
+    border: 6px solid var(--ink);
+    border-radius: 26px;
+    box-shadow: 10px 10px 0 var(--ink);
+    padding: 20px 34px 16px;
+    font-family: 'Bangers', Impact, sans-serif;
+    font-size: 56px;
+    letter-spacing: 2px;
+    color: var(--ink);
+    transform: rotate(-2deg);
+  }
+  .bubble small { display: block; font-family: 'Comic Neue', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 0; color: #5a4c3f; margin-top: 2px; }
+  /* a POW burst over the fight */
+  .pow {
+    position: absolute; right: 150px; top: 60px;
+    width: 330px; height: 330px;
+    transform: rotate(10deg);
+  }
+  .pow svg { width: 100%; height: 100%; overflow: visible; }
+  .pow span {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-family: 'Bangers', Impact, sans-serif; font-size: 112px; letter-spacing: 3px;
+    color: #fff; -webkit-text-stroke: 9px var(--ink); paint-order: stroke fill;
+    text-shadow: 7px 7px 0 var(--red-dark);
+  }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="shot"></div>
+    <div class="wash"></div>
+    <div class="rays"></div>
+    <div class="edge"></div>
+    <div class="title">
+      <span class="kicker">PROJECT</span>
+      <span class="word">FLOPPY</span>
+      <span class="word two">FISTS!</span>
+    </div>
+    <div class="bubble">Online ragdoll brawler!<small>Up to 5 players · 23 weapons · total chaos</small></div>
+    <div class="pow">
+      <svg viewBox="-110 -110 220 220">
+        <polygon id="b" fill="#e8402f" stroke="#1a1410" stroke-width="7" stroke-linejoin="round" />
+      </svg>
+      <span>POW!</span>
+    </div>
+  </div>
+  <script>
+    // spiky comic burst
+    const pts = [];
+    for (let i = 0; i < 26; i++) {
+      const a = (i / 26) * Math.PI * 2, r = i % 2 ? 66 : 100 + (i % 4) * 4;
+      pts.push((Math.cos(a) * r).toFixed(1) + ',' + (Math.sin(a) * r).toFixed(1));
+    }
+    document.getElementById('b').setAttribute('points', pts.join(' '));
+  </script>
+</body>
+</html>
